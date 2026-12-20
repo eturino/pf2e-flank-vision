@@ -4,10 +4,10 @@
   "description": "Live PF2e flanking feedback for Foundry VTT v14.",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.5.1",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=24",
-    "pnpm": ">=11"
+    "pnpm": ">=12"
   },
   "scripts": {
     "build": "esbuild src/main.ts --bundle --format=esm --target=es2022 --outfile=dist/flank-vision.js",
