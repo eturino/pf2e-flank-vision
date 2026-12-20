@@ -39,9 +39,11 @@ None. Re-checked 2026-11-09 (`pnpm audit`: no known vulnerabilities).
 
 ## Active supply-chain exceptions
 
-None.
+- `typescript` 7.1.2 and its `@typescript/typescript-*` platform packages (published 2026-12-17) came in on 2026-12-21 inside the 5-day gate: Edu's exception for this round. `pnpm-workspace.yaml` `minimumReleaseAgeExclude` names both at 7.1.2 exactly, because pnpm 12 checks the lockfile against the gate on every frozen install. Remove both entries on or after 2026-12-23.
 
 ## Last upgrade pass (2026-12-20)
+
+**Gate exception, 2026-12-21:** `typescript` 7.0.2 -> 7.1.2. See Active supply-chain exceptions.
 
 Base `9b2719c` (`main`), gate 5 days, no PR (manual run, local branch `chore/deps-upgrade` only).
 
@@ -52,7 +54,7 @@ Base `9b2719c` (`main`), gate 5 days, no PR (manual run, local branch `chore/dep
 | `vitest` | 5.1.0 | 5.1.2 | |
 | `vite` (transitive, via `vitest`) | 8.3.5 | 8.4.4 | Moved with a temporary `overrides` entry, removed before commit (House rules). Clears GHSA-p4f5-76q4-ffq7 (critical). |
 | `pnpm` | 11.5.1 | 12.29.0 | `mise.toml`, `packageManager`, `engines.pnpm` `>=12`. 12.30.1 was inside the gate. |
-| Node | 24 | 26 | `mise.toml`, `engines.node` `>=26`, CI `node-version: 26`. Resolves to 26.15.0 locally. |
+| Node | 24 | 26 | `mise.toml`, `engines.node` `>=26`, CI `node-version: 26`. Resolves to 26.15.1 locally. |
 
 **Majors landed:** `pnpm` v12, Node v26, no code change. Action majors: `actions/checkout` v7.0.1, `actions/setup-node` v7.2.0, `pnpm/action-setup` v6.1.1, `softprops/action-gh-release` v3.0.6, all now pinned by SHA.
 
@@ -60,13 +62,12 @@ Base `9b2719c` (`main`), gate 5 days, no PR (manual run, local branch `chore/dep
 
 | Package | Wanted | Reason |
 | ------- | ------ | ------ |
-| `typescript` | 7.1.2 | Published 2026-12-17, inside the gate until 2026-12-22. No older 7.1.x. |
 | `@dfreds/foundry-types` | 14.370.0 | House rule: the live server runs Foundry 14.369. Upgrade the server first. |
 | `softprops/action-gh-release` | v3.1.0 | Published 2026-12-19, inside the gate; pinned to v3.0.6 instead. |
 
 **Nested refresh:** `pnpm update` moved only `vitest`; `vite` needed the override. **Security:** `pm audit-fix` left GHSA-p4f5-76q4-ffq7 open (`vite` >=8.3.0 <8.3.7), cleared by the `vite` move above. Final `pnpm audit`: no known vulnerabilities.
 
-**Still outdated after this pass:** `@dfreds/foundry-types` 14.370.0 (server-version House rule). `typescript` 7.1.2 (inside the gate, not listed by pnpm 12's `outdated`).
+**Still outdated after this pass:** `@dfreds/foundry-types` 14.370.0 (server-version House rule).
 
 **LLM models:** none; the module calls no model.
 
